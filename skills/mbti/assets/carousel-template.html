@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>캐러셀 템플릿</title>
+<style>
+  /* 슬라이드 크기: 인스타 세로 4:5 */
+  :root {
+    --bg: #F6EEF8;       /* 파스텔 배경 (디자인 기본값) */
+    --ink: #3B3350;      /* 글자·선 */
+    --accent: #B79AD9;   /* 강조 */
+    --bubble: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); }
+  body { font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; color: var(--ink); }
+  .slide { width: 1080px; height: 1350px; padding: 90px 80px; display: none; flex-direction: column; position: relative; }
+  .slide.on { display: flex; }
+  .page { position: absolute; right: 60px; bottom: 50px; font-size: 30px; opacity: .5; }
+  .tag { font-size: 34px; font-weight: 700; color: var(--accent); }
+  h1 { font-size: 84px; line-height: 1.25; margin-top: 30px; word-break: keep-all; }
+  .caption { font-size: 46px; line-height: 1.45; font-weight: 600; word-break: keep-all; }
+  .stage { flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 40px; position: relative; }
+  .bubble { position: absolute; bottom: 560px; left: 50%; transform: translateX(-50%); max-width: 820px;
+            background: var(--bubble); border: 5px solid var(--ink); border-radius: 48px; padding: 36px 48px;
+            font-size: 48px; line-height: 1.4; font-weight: 700; text-align: center; word-break: keep-all; }
+  .bubble::after { content: ""; position: absolute; bottom: -38px; left: 50%; border: 20px solid transparent; border-top: 22px solid var(--ink); }
+  .char { width: 460px; height: 520px; }
+</style>
+</head>
+<body>
+
+<!-- 캐릭터: 아래 <symbol>을 <use href="#char-..."/>로 재사용해서 장마다 같은 인물로 보이게 한다.
+     표정만 바꾸려면 char-face-* 를 골라 겹친다. -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="char-body" viewBox="0 0 460 520">
+      <ellipse cx="230" cy="500" rx="150" ry="16" fill="#000" opacity=".08"/>
+      <rect x="110" y="300" width="240" height="200" rx="110" fill="#CDB8EC" stroke="#3B3350" stroke-width="8"/>
+      <circle cx="230" cy="200" r="150" fill="#FFF4EA" stroke="#3B3350" stroke-width="8"/>
+      <path d="M95 165 Q230 20 365 165 Q300 110 230 120 Q160 110 95 165Z" fill="#6B5B7B" stroke="#3B3350" stroke-width="8" stroke-linejoin="round"/>
+      <ellipse cx="160" cy="250" rx="22" ry="12" fill="#F7B6C2" opacity=".8"/>
+      <ellipse cx="300" cy="250" rx="22" ry="12" fill="#F7B6C2" opacity=".8"/>
+    </symbol>
+    <symbol id="char-face-calm" viewBox="0 0 460 520">
+      <circle cx="180" cy="210" r="11" fill="#3B3350"/><circle cx="280" cy="210" r="11" fill="#3B3350"/>
+      <path d="M205 262 Q230 280 255 262" fill="none" stroke="#3B3350" stroke-width="7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="char-face-worry" viewBox="0 0 460 520">
+      <path d="M160 190 L198 202" stroke="#3B3350" stroke-width="7" stroke-linecap="round"/>
+      <path d="M300 190 L262 202" stroke="#3B3350" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="182" cy="222" r="10" fill="#3B3350"/><circle cx="278" cy="222" r="10" fill="#3B3350"/>
+      <path d="M205 275 Q230 258 255 275" fill="none" stroke="#3B3350" stroke-width="7" stroke-linecap="round"/>
+      <path d="M345 150 q12 22 0 34 q-12 -12 0 -34z" fill="#8EC5F0"/>
+    </symbol>
+    <symbol id="char-face-happy" viewBox="0 0 460 520">
+      <path d="M165 215 Q182 195 199 215" fill="none" stroke="#3B3350" stroke-width="7" stroke-linecap="round"/>
+      <path d="M261 215 Q278 195 295 215" fill="none" stroke="#3B3350" stroke-width="7" stroke-linecap="round"/>
+      <path d="M200 258 Q230 295 260 258 Z" fill="#3B3350"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 1장: 표지 -->
+<section class="slide">
+  <div class="tag">#공감</div>
+  <h1>표지 제목 한 줄<br>두 줄까지</h1>
+  <div class="stage">
+    <svg class="char"><use href="#char-body"/><use href="#char-face-worry"/></svg>
+  </div>
+  <div class="page">1</div>
+</section>
+
+<!-- 2장: 말풍선 컷 -->
+<section class="slide">
+  <p class="caption">자막: 상황 설명 한 줄</p>
+  <div class="stage">
+    <div class="bubble">말풍선 대사<br>두 줄 이하</div>
+    <svg class="char"><use href="#char-body"/><use href="#char-face-calm"/></svg>
+  </div>
+  <div class="page">2</div>
+</section>
+
+<!-- 마지막 장: 참여 유도 -->
+<section class="slide">
+  <h1>너도 그래?</h1>
+  <p class="caption" style="margin-top:30px">이런 친구 태그 👇</p>
+  <div class="stage">
+    <svg class="char"><use href="#char-body"/><use href="#char-face-happy"/></svg>
+  </div>
+  <div class="page">3</div>
+</section>
+
+<script>
+  // 주소 끝 #N 이면 N번째 장만 보인다 (render.py가 이걸로 장마다 찍음). 없으면 1장.
+  function show() {
+    const slides = document.querySelectorAll('.slide');
+    const n = Math.min(Math.max(parseInt(location.hash.slice(1)) || 1, 1), slides.length);
+    slides.forEach((s, i) => s.classList.toggle('on', i === n - 1));
+  }
+  window.addEventListener('hashchange', show);
+  show();
+</script>
+</body>
+</html>
