@@ -22,7 +22,8 @@ model: sonnet
 | 파일 | 쓰는 곳 |
 |---|---|
 | `posted-topics.md` | 이미 올린 주제 → 겹침 확인 |
-| `comments/comments-*.md` (`comments-template.md`는 빼고) | 댓글 → 3번 기준 1 |
+| `insights.md` | comment-miner가 정리한 댓글 인사이트 → 3번 기준 1. 있으면 이걸 먼저 쓴다 |
+| `comments/comments-*.md` (`comments-template.md`는 빼고) | 댓글 원본 → `insights.md`가 없거나 그보다 새 댓글 파일이 있을 때 3번 기준 1 |
 
 사용자가 붙여 넣은 내용이 있으면 폴더 파일과 합쳐서 쓴다. 파일 경로를 따로 받으면 그것도 Read로 읽는다. 이것들 말고 다른 파일은 뒤지지 않는다.
 
